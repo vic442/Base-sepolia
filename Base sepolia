@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+/**
+ * @title BaseSepoliaGenesis
+ * @dev Commemorative NFT for the first deployment on Base Sepolia Testnet.
+ */
+contract BaseSepoliaGenesis is ERC721, Ownable {
+    uint256 private _nextTokenId;
+
+    constructor() ERC721("Base Sepolia Genesis", "BSG") Ownable(msg.sender) {}
+
+    /**
+     * @notice Mint your first NFT on the Base Sepolia network.
+     */
+    function mintGenesis() external {
+        uint256 tokenId = _nextTokenId++;
+        _safeMint(msg.sender, tokenId);
+    }
+
+    /**
+     * @dev Base Sepolia uses the same block.explorer logic as Mainnet.
+     */
+    function _baseURI() internal pure override returns (string memory) {
+        return "https://sepolia.basescan.org/api/metadata/";
+    }
+}
